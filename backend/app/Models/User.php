@@ -44,4 +44,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // definisi relasi dengan Tabel Ticket (1 User -> Many Ticket)
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    // untuk hasMany gunakan nama fungsi jamak
+    public function ticketReplies()
+    {
+        return $this->hasMany(TicketReply::class);
+    }
 }
